@@ -1,0 +1,152 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computer Architecture Quiz</title>
+<meta name="claude:search" content="A phone-friendly Computer Architecture quiz with 56 multiple-choice questions grouped by lecture. Answers are explained, progress is saved, and there is a review of mistakes.">
+<style>
+:root{color-scheme:light;--bg:#f6f6f7;--card:#fff;--ink:#17202e;--mut:#667085;--line:#e1e3e8;--pri:#16325c;--on:#fff;--hi:#e8650f;--ok:#177a41;--no:#c22f2f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101216;--card:#1a1d23;--ink:#eceef2;--mut:#9aa2b1;--line:#30343d;--pri:#f4f5f7;--on:#14171c;--hi:#ff8a3d;--ok:#57c985;--no:#ff7b72}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101216;--card:#1a1d23;--ink:#eceef2;--mut:#9aa2b1;--line:#30343d;--pri:#f4f5f7;--on:#14171c;--hi:#ff8a3d;--ok:#57c985;--no:#ff7b72}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:560px;margin:auto;padding:16px}h1{font-size:1.7rem;line-height:1.2;margin:8px 0}p{margin:8px 0}.m,small{color:var(--mut)}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:52px;min-width:52px;padding:10px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--hi)}.p{background:var(--pri);border-color:var(--pri);color:var(--on);font-weight:700}
+svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.list{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.lec{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:14px}.lec:last-child{border:0}
+.lec svg{width:28px;height:28px;color:var(--hi)}.lec span{flex:1;min-width:0}.lec b,.lec small{display:block}
+.cont{display:block;width:100%;text-align:left;padding:18px;margin:12px 0}.cont small{display:block;color:inherit;opacity:.8}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--hi)}
+.top{display:flex;gap:10px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:4px 0;z-index:1}
+.quiz{min-height:calc(100vh - 32px);min-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+.q{font-size:1.25rem;font-weight:700;margin:12px 0 16px;overflow-wrap:anywhere}
+.o{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:10px;border-width:2px}.o b{color:var(--mut);text-transform:uppercase}.o span{flex:1;overflow-wrap:anywhere}
+.o.sel{border-color:var(--hi)}.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.o.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,var(--card))}
+.why{border-left:4px solid var(--hi);padding:4px 12px}
+.nav{display:flex;gap:10px;margin-top:auto;position:sticky;bottom:env(safe-area-inset-bottom,0px);background:var(--bg);padding:10px 0}.nav .p{flex:1}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}.sheet>button{width:100%;margin-top:8px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}.map button{min-height:44px;min-width:0;padding:0;border-radius:10px}.map .done{border-color:var(--hi)}.map .ok{background:var(--ok);color:var(--card)}.map .no{background:var(--no);color:var(--card)}.map .flag{box-shadow:inset 0 -4px var(--hi)}.map .cur{outline:3px solid var(--ink)}
+label{display:flex;justify-content:space-between;align-items:center;min-height:48px}input{width:22px;height:22px;accent-color:var(--hi)}
+.big{font-size:4rem;font-weight:800;text-align:center;margin:8px 0}
+</style></head><body><main id="app"></main>
+<script>
+const D=[
+["The fundamental conceptual unit in a computer is","CPU|Hard Drive|Operating System|Transistor","d","أصغر وحدة بناء في دوائر الكمبيوتر هي الترانزستور."],
+["The instruction MOV CL, [BX][DI]+8 represents which addressing mode?","based relative|based indexed|indexed relative|register indirect","b","BX قاعدة و DI فهرس و8 إزاحة. بعض الكتب تسميه based indexed relative."],
+["Which programming language has an instruction set closest to the machine language?","BASIC|Fortran|Assembly Language|C++","c","الـ Assembly رموز مختصرة (mnemonics) لتعليمات الآلة."],
+["An operating system that allows several processors to perform computation at the same time is called","Single program|Multitasking|Multiprocessing|Real time processing","c","أكثر من معالج معًا = Multiprocessing. الـ Multitasking تبديل بين المهام."],
+["The government funded computer used during World War II to compute firing tables was","VAX|IBM|Colossus|ENIAC","d","ENIAC صُمم لحساب جداول المدفعية، وColossus لفك الشفرات."],
+["Which language is designed specially for embedded computer systems?","FORTRAN|Ada|SNOBOL|LISP|C","b","Ada صُممت للأنظمة المدمجة."],
+["In a Sequential Logic system, the output remains even after the input is removed","True|False","a","الدوائر التتابعية لها ذاكرة تحفظ الحالة."],
+["Which started as a separate program but is usually included in the OS later?","Text Editor|Command processor|Resource allocator|Dispatcher","b","ملاحظة، فيه خلاف: الشيت معلّم Text Editor والأرجح Command processor. راجع الدكتور."],
+["The interface with icons and menus used with a mouse is called","GUI|Command line interface|User friendly programming|None of the above","a","GUI = واجهة المستخدم الرسومية."],
+["When choosing an algorithm, what should be considered? I. speed of implementation, II. space, III. ease of understanding","II only|III only|I and II|II and III|I, II, and III","e","السرعة والمساحة وسهولة الفهم كلها معايير مهمة."],
+["If the bus has 8 data lines, how many memory accesses are needed to transfer a 32-bit instruction?","1|2|3|4","d","32 ÷ 8 = 4"],
+["Any computer must at least consist of","Data Bus|Address Bus|Control Bus|all of the above","d","الـ Bus System: Data و Address و Control."],
+["Interrupts can be generated in response to","detected program errors such as overflow or division by zero|detected hardware faults|Input/Output activities|Internal timers|b, c, and d|a, b, c, and d","f","أنواعها: Program و Timer و I/O و Hardware failure."],
+["The von Neumann architecture has the following three components","Buses, memory, I/O controllers|Hard disks, floppy disks, and the CPU|memory, the CPU, and printers|memory, I/O modules, and the CPU","d","الذاكرة والمعالج ووحدات الإدخال والإخراج."],
+["Registers contain data and instructions needed by the CPU","True|False","a","تخزين داخل المعالج مثل IR و MBR و AC."],
+["The fetch-decode-execute cycle is the process of reading data from the hard drive and storing it in memory","True|False","b","هي جلب التعليمة من الذاكرة الرئيسية وفكها وتنفيذها."],
+["The cause of propagation delay is the time it takes a pulse to get through a logic device","True|False","a","الـ propagation delay هو زمن مرور النبضة."],
+["A bus has 16 data lines and needs 4 cycles of 250 ns (2 MB/s). If the cycle time becomes 125 ns, the bandwidth is","1 MB/s|4 MB/s|8 MB/s|2 MB/s","b","2 B ÷ (4 × 125 ns) = 4 MB/s"],
+["The first person who published a paper on using computers for tasks other than computation is","Charles Babbage|Lady Lovelace|Alan Turing|Konrad Zuse","b","ملاحظة، فيه خلاف: الأصح تاريخيًا Lovelace والشيت معلّم Turing. راجع الدكتور."],
+["A 400 MHz processor has an average CPI of 1.5. Its MIPS rate is about","178|267|534|600","b","MIPS = 400 ÷ 1.5 ≈ 267"],
+["By Amdahl’s law, if f = 0.3 and N = 2, the speedup is about","1.18|1.3|2|0.85","a","1 ÷ (0.7 + 0.3/2) ≈ 1.18"],
+["If f = 0.9, the maximum speedup as N grows without limit is","9|10|90|infinite","b","1 ÷ (1 − 0.9) = 10"],
+["To transmit data bits 1011, the correct even parity 7-bit Hamming code is","0101101|1010101|1100111|0110111","b","الترتيب d7 d6 d5 p4 d3 p2 p1، و p1=1, p2=0, p4=0."],
+["What characteristic of RAM makes it not suitable for permanent storage?","too slow|unreliable|it is volatile|too bulky","c","تفقد محتواها عند فصل الكهرباء."],
+["ROM is used rather than RAM to store the boot part of the OS because","ROM chips are faster|ROM chips are not volatile|ROM chips are cheaper|none of the above","b","برنامج الإقلاع لازم يبقى بعد فصل الكهرباء."],
+["A memory chip has 12 address pins and 4 data pins. The number of locations is","2^4|2^12|2^48|2^16","b","خطوط العنوان تحدد عدد المواقع = 2^12."],
+["RAM is called DRAM (Dynamic RAM) when","it is always moving around data|it requires periodic refreshing|it can do several things simultaneously|none of the above","b","البت شحنة في مكثف تتسرب فتحتاج تنشيط."],
+["Which of the following is Non-Volatile memory?","EEPROM|SRAM|DRAM|None of the above","a","EEPROM نوع من الـ ROM."],
+["A memory has 8K words of 32 bits. Address bits needed if the smallest addressable unit is a word","13|8|10|6","a","8K = 2^13"],
+["A memory has 4K words of 32 bits each. Total number of bits is","12800|1280000|1310720|131072","d","4 × 1024 × 32 = 131,072"],
+["A memory has 8K words of 32 bits each. How many bytes does it contain?","8K|32K|16K|4K","b","8K × 4 bytes = 32K"],
+["8K words of 32 bits, byte addressable. Address bits needed","12|15|13|10","b","32K = 2^15"],
+["A word is the natural unit of memory organization. Different computers may have different word lengths","True|False","a","طول الـ Word يختلف من جهاز لآخر."],
+["A computer with 96K byte DRAM and a 2.1 GB hard drive has","96 KB primary and 2.1 GB secondary memory|2.1 GB primary and 96 KB secondary memory|96 bytes of cache and 2.1 GB primary memory|96 KB cache, 96 KB primary and 2.1 GB secondary memory","a","DRAM ذاكرة أساسية والهارد ثانوي."],
+["A 32M-word memory is interleaved over 16 modules. Address bits for the word inside a module","4|21|25|29","b","32M = 2^25، و 25 − 4 = 21."],
+["In low-order interleaving with 4 modules, address 29C (hex) is in module","0|1|2|3","a","آخر بتين من 29C هما 00."],
+["Cache memory refers to","cheap memory plugged into the motherboard|fast memory on the processor chip storing recently accessed data|a reserved portion of main memory|a special area for frequently used constants","b","ذاكرة سريعة بين المعالج والذاكرة الرئيسية."],
+["A memory management technique used to improve performance is","selecting memory chips based on cost|storing as much data as possible on disk|using the cache to store data likely needed soon|preventing data from moving from cache to primary memory","c","الـ Cache تقلل زمن الوصول."],
+["Direct mapping: 16 KB cache, 256-byte line, 128 KB memory. Tag bits","3|4|6|9","a","العنوان 17 بت: 17 − 6 (line) − 8 (word) = 3"],
+["16 KB cache, 256-byte line, 128 KB memory, fully associative mapping. Tag bits","3|4|8|9","d","17 − 8 = 9"],
+["16 KB cache, 256-byte line, 128 KB memory, 2-way set associative mapping. Tag bits","3|4|5|9","b","32 set ← 5 بت. 17 − 5 − 8 = 4"],
+["In an 8086/8088, the unit that gets instructions from memory and loads them in the queue is","Execution Unit|Registers|Stack|Bus Interface Unit","d","الـ BIU مسؤولة عن جلب التعليمات."],
+["If CS = 24F6 and IP = 634A, the physical address is","24F6:634A|34F5F|2B2AA|24F60","c","24F60 + 634A = 2B2AA"],
+["The first step of the fetch cycle is","IR ← MBR|MAR ← PC|MBR ← memory|PC ← PC + 1","b","أولًا يوضع عنوان التعليمة في MAR."],
+["The microprogram of a micro-programmed control unit is stored in","control memory|cache|accumulator|hard disk","a","يُخزن في الـ control memory."],
+["Which is typically a non-maskable interrupt?","mouse request|printer request|power failure|keyboard request","c","انقطاع الكهرباء لا يمكن تجاهله."],
+["Time units to run 9 instructions on an ideal 6-stage pipeline","9|14|15|54","b","k + n − 1 = 6 + 9 − 1 = 14"],
+["Two’s complement notation is frequently used to represent","fractions|integers|True and False values|floating point numbers","b","للأعداد الصحيحة الموجبة والسالبة."],
+["ASCII: A = 1000001, B = 1000010, C = 1000011. The string 100001110000011000010 represents","CAB|BAC|CCB|ABC","a","قسّم كل 7 بتات: 1000011 1000001 1000010"],
+["The two’s complement representation of −10 is","11110110|11011001|00001010|11111100","a","00001010 ← اعكس 11110101 ← زود 1: 11110110"],
+["The binary representation of 15 is","01010|01111|10011|00101","b","8 + 4 + 2 + 1 = 15"],
+["Floating point representation is used to store","Boolean values|whole numbers|real numbers|integers","c","للأعداد الحقيقية."],
+["Binary numbers can be used to represent","Integers only|Fractions only|Both fractions and integers|Both fractions and integers","cd","الاختياران c و d متطابقان في الشيت، فأيهما صحيح."],
+["Rotational latency refers to","the time for a full rotation|the time for the head to move to the track|the time for the correct sector to rotate under the head|none of the above","c","زمن دوران القطاع المطلوب تحت الرأس."],
+["A disk has 100 cylinders, 10 tracks each, 10 sectors per track, 128 bytes per sector. Capacity in bytes","128,000|12,800,000|12,800|1,280,000","d","100 × 10 × 10 × 128 = 1,280,000"],
+["A seek between adjacent tracks takes 3 ms and the disk has 100 cylinders. Time from innermost to outermost","30 µs|about 300 ms|3000 ms|3 µs","b","99 × 3 = 297 ms"]];
+const E=["The transistor is the smallest building block of computer circuits.","BX is the base, DI the index, 8 the displacement. Some books call it based indexed relative.","Assembly uses mnemonics for machine instructions.","More than one processor working at once is multiprocessing. Multitasking switches between tasks.","ENIAC was built to compute artillery firing tables.","Ada was designed for embedded systems.","Sequential circuits have memory that holds the state.","Note: this one is disputed. The sheet marks Text Editor, but Command processor is more likely.","GUI means graphical user interface.","Speed, space and ease of understanding all matter.","32 ÷ 8 = 4","The system bus has data, address and control lines.","Program, timer, I/O and hardware failure interrupts.","Memory, I/O modules and the CPU.","Registers such as IR, MBR and AC sit inside the CPU.","The cycle fetches from main memory, then decodes and executes.","Propagation delay is the time a pulse takes to pass through.","2 B ÷ (4 × 125 ns) = 4 MB/s","Note: historically it is Lovelace, but the sheet marks Turing.","400 ÷ 1.5 ≈ 267 MIPS","1 ÷ (0.7 + 0.3/2) ≈ 1.18","1 ÷ (1 − 0.9) = 10","Order d7 d6 d5 p4 d3 p2 p1, with p1=1, p2=0, p4=0.","RAM loses its contents when power is off.","Boot code must survive power off.","Address pins set the number of locations: 2^12.","The bit is a charge in a capacitor that leaks, so it needs refreshing.","EEPROM is a type of ROM.","8K = 2^13","4 × 1024 × 32 = 131,072","8K words × 4 bytes = 32K bytes","32K = 2^15","Word length differs between computers.","DRAM is primary memory and the hard drive is secondary.","32M = 2^25, and 25 − 4 = 21.","The last two bits of 29C are 00.","A fast memory between the CPU and main memory.","The cache reduces access time.","Address is 17 bits: 17 − 6 (line) − 8 (word) = 3","17 − 8 = 9","32 sets need 5 bits: 17 − 5 − 8 = 4","The Bus Interface Unit fetches instructions.","24F60 + 634A = 2B2AA","The instruction address goes to MAR first.","It is stored in control memory.","A power failure cannot be ignored.","k + n − 1 = 6 + 9 − 1 = 14","It represents positive and negative integers.","Split into 7 bits: 1000011 1000001 1000010","00001010, invert to 11110101, add 1: 11110110","8 + 4 + 2 + 1 = 15","It stores real numbers.","Two options are identical in the sheet, so both count.","The wait for the sector to rotate under the head.","100 × 10 × 10 × 128 = 1,280,000","99 × 3 = 297 ms"];
+const $=document.getElementById('app'),KEY='caq1';
+let store;try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){store={}}
+store.wrong=store.wrong||[];store.all=store.all||{};
+let S=store.s||null,adv,menu=false,x0=null,y0=0;
+let cloud=null,wait=0,writing=Promise.resolve();
+const fresh=!store.at&&!store.s;
+const local=()=>{try{if(S){if(S.done)delete store.all[S.f];else store.all[S.f]=S}store.s=S;store.at=Date.now();localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const push=()=>{wait=0;if(!cloud)return;const body={at:store.at||0,json:JSON.stringify(store)};writing=writing.then(()=>cloud.set(body)).catch(()=>{})};
+const save=()=>{local();if(cloud&&!wait)wait=setTimeout(push,1500)};
+async function sync(){try{const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return;
+const ref=db.doc('data/users/'+await user.id()+'/quiz'),snap=await ref.get(),r=snap.exists?snap.data():null;
+if(r&&(fresh||r.at>(store.at||0))){store=JSON.parse(r.json);S=store.s||null;try{localStorage.setItem(KEY,r.json)}catch(e){}if(!document.querySelector('.q'))home()}
+cloud=ref;if(store.at&&(!r||store.at>r.at))push()}catch(e){}}
+const lec=n=>n<=10?1:n<=22?2:n<=36?3:n<=41?4:n<=47?5:6;
+const opt=()=>store.opt||{md:true,sq:false};
+const sup=t=>t.replace(/2\^(\d+)/g,'2<sup>$1</sup>');
+const good=(q,a)=>a!=null&&D[q][2].includes('abcdef'[a]);
+const shown=q=>S.done||(S.mode==='study'&&S.a[q]!=null);
+const svg=d=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${d}"/></svg>`;
+const info={0:['M6 6h15v15H6zM27 6h15v15H27zM6 27h15v15H6zM27 27h15v15H27z','All lectures'],1:['M6 34a18 18 0 0 1 36 0M24 34l10-12M10 40h28','Intro and performance'],2:['M4 20h40M4 28h40M12 20V8M24 20V8M36 20V8M12 28v12M24 28v12M36 28v12','Von Neumann and buses'],3:['M4 13h40v20H4zM11 19h6v8h-6zM21 19h6v8h-6zM31 19h6v8h-6zM10 33v6M18 33v6M30 33v6M38 33v6','Internal memory'],4:['M27 4L11 27h12l-3 17 17-25H25z','Cache and mapping'],5:['M4 8h16v8H4zM14 20h16v8H14zM24 32h16v8H24z','Control unit and pipeline'],6:['M9 8h6v14H9zM24 8v14M33 8h6v14h-6zM12 28v14M21 28h6v14h-6zM36 28v14','Data representation'],w:['M40 24a16 16 0 1 1-5-12M36 4v9h-9','My mistakes']};
+const idsOf=f=>f==='w'?[...store.wrong]:D.map((_,i)=>i).filter(i=>f==0||lec(i+1)==f);
+const clock=()=>`${(S.t||0)/60|0}:${String((S.t||0)%60).padStart(2,'0')}`;
+setInterval(()=>{const e=document.getElementById('t');if(e&&S&&!S.done&&!document.hidden){S.t=(S.t||0)+1;e.textContent=clock();local()}},1000);
+const tbtn=()=>`<button data-act="theme" aria-label="Light or dark mode">${svg('M40 29A17 17 0 1 1 19 8a14 14 0 0 0 21 21z')}</button>`;
+if(store.theme)document.documentElement.dataset.theme=store.theme;
+function home(){clearTimeout(adv);const o=opt(),c=S&&!S.done;
+const row=f=>{const x=store.all[f],N=x?x.ids.length:idsOf(f).length;return`<button class="lec" data-lec="${f}">${svg(info[f][0])}<span><b>${info[f][1]}</b><small>${x?`Stopped at ${x.i+1} of ${N}`:N+' questions'}</small></span>›</button>`};
+$.innerHTML=`<div style="display:flex;gap:10px;align-items:flex-start"><h1 style="flex:1">Computer Architecture Quiz</h1>${tbtn()}</div><p class="m">Tap a lecture to start.</p>
+${c?`<button class="p cont" data-act="resume"><b>Continue: ${info[lec(S.ids[S.i]+1)][1]}</b><small>Question ${S.i+1} of ${S.ids.length}</small></button>`:''}
+<div class="list">${[0,1,2,3,4,5,6].map(row).join('')}${store.wrong.length?row('w'):''}</div>
+<label>Show answers instantly<input type="checkbox" id="md" ${o.md?'checked':''}></label><label>Shuffle questions<input type="checkbox" id="sq" ${o.sq?'checked':''}></label>`;scrollTo(0,0)}
+function order(q){const all=D[q][1].split('|').map((_,j)=>j),t=D[q][1].split('|');if(q===12||t[0]==='True')return all;
+const pin=all.filter(j=>/of the above/i.test(t[j])),r=all.filter(j=>!pin.includes(j));for(let i=r.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[r[i],r[k]]=[r[k],r[i]]}return r.concat(pin)}
+function start(f,ids){const o=opt();if(o.sq)ids.sort(()=>Math.random()-.5);S={f:String(f),ids,mode:o.md?'study':'exam',i:0,a:{},fl:{},lock:{},t:0,o:Object.fromEntries(ids.map(q=>[q,order(q)])),done:false};menu=false;draw()}
+function go(i){clearTimeout(adv);S.i=Math.max(0,Math.min(S.ids.length-1,i));menu=false;draw();scrollTo(0,0)}
+function draw(){S.lock=S.lock||{};if(S.mode==='study')Object.keys(S.a).forEach(k=>S.lock[k]=1);save();const q=S.ids[S.i],[text,opts]=D[q],a=S.a[q],rev=shown(q),last=S.i===S.ids.length-1;
+$.innerHTML=`<div class="quiz"><div class="top"><button data-act="home" aria-label="Home">${svg('M8 22l16-14 16 14M12 20v20h24V20')}</button><div class="bar"><i style="width:${(S.i+1)*100/S.ids.length}%"></i></div><small>${S.i+1}/${S.ids.length}</small><small id="t">${clock()}</small>${tbtn()}<button data-act="menu" aria-label="Menu" aria-expanded="${menu}">${svg('M8 12h32M8 24h32M8 36h32')}</button></div>
+${menu?`<div class="sheet"><div class="map">${S.ids.map((x,k)=>`<button data-go="${k}" class="${shown(x)?(good(x,S.a[x])?'ok':'no'):S.a[x]!=null?'done':''} ${S.fl[x]?'flag':''} ${k===S.i?'cur':''}">${k+1}</button>`).join('')}</div>
+<button data-act="flag">${S.fl[q]?'Remove flag':'Flag this question'}</button><button data-act="finish">${S.done?'See result':'Finish now'}</button>${S.done?'':'<button data-act="restart">Start over</button>'}</div>`:''}
+${S.done?'':`<label>Show answers instantly<input type="checkbox" id="inst" ${S.mode==='study'?'checked':''}></label>`}<small>${info[lec(q+1)][1]}</small><div class="q">${sup(text)}</div>
+${((S.o||{})[q]||opts.split('|').map((_,j)=>j)).map((j,n)=>{const o=opts.split('|')[j];return`<button class="o ${rev?(good(q,j)?'ok':a===j?'no':''):a===j?'sel':''}" data-pick="${j}"><b>${'abcdef'[n]}</b><span>${sup(o)}</span>${rev&&good(q,j)?'✓':rev&&a===j?'✗':''}</button>`}).join('')}
+${!rev&&S.lock[q]?'<small>Locked: you already saw this answer.</small>':''}
+${rev?`<p class="why" role="status">${sup(E[q])}</p>`:''}
+<div class="nav"><button data-act="prev" aria-label="Previous">‹</button><button class="p" data-act="${last?'finish':'next'}">${last?(S.done?'See result':'Finish'):'Next'}</button></div></div>`}
+function result(){clearTimeout(adv);const ok=S.ids.filter(q=>good(q,S.a[q])).length,p=Math.round(ok*100/S.ids.length);
+$.innerHTML=`<h1>Your result</h1><div class="big">${p}%</div><p>${ok} of ${S.ids.length} correct. Time: ${clock()}</p><div class="nav"><button data-act="home">Home</button><button class="p" data-act="review">Review answers</button></div>${ok<S.ids.length?'<div class="nav"><button class="p" data-act="retry">Retry mistakes</button></div>':''}`;scrollTo(0,0)}
+function finish(){clearTimeout(adv);if(!S.done){S.done=true;const w=new Set(store.wrong);S.ids.forEach(q=>good(q,S.a[q])?w.delete(q):w.add(q));store.wrong=[...w];save()}result()}
+$.onchange=e=>{if(e.target.id==='inst'){clearTimeout(adv);S.mode=e.target.checked?'study':'exam';store.opt={...opt(),md:e.target.checked};return draw()}store.opt={md:document.getElementById('md').checked,sq:document.getElementById('sq').checked};save()};
+$.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.lec!=null){const x=store.all[d.lec];if(x){S=x;menu=false;return draw()}return start(d.lec,idsOf(d.lec))}
+if(d.pick!=null){const q=S.ids[S.i];if(shown(q)||S.lock[q])return;S.a[q]=+d.pick;draw();clearTimeout(adv);
+if(S.i<S.ids.length-1&&(S.mode==='exam'||good(q,+d.pick)))adv=setTimeout(()=>go(S.i+1),S.mode==='exam'?350:1100);return}
+if(d.go!=null)return go(+d.go);
+switch(d.act){case'resume':menu=false;draw();break;case'home':home();break;case'prev':go(S.i-1);break;case'next':go(S.i+1);break;
+case'menu':clearTimeout(adv);menu=!menu;draw();break;case'flag':S.fl[S.ids[S.i]]=!S.fl[S.ids[S.i]];draw();break;
+case'finish':{const left=S.ids.filter(q=>S.a[q]==null).length;if(!S.done&&left&&!b.dataset.sure){b.dataset.sure=1;b.textContent=left+' unanswered. Tap again';}else finish();break}
+case'restart':if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to erase progress';break}delete store.all[S.f];start(S.f,idsOf(S.f));break;case'review':go(0);break;case'retry':start('w',S.ids.filter(q=>!good(q,S.a[q])));break;
+case'theme':{const r=document.documentElement,k=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=store.theme=k?'light':'dark';save()}}};
+$.ontouchstart=e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY};
+$.ontouchend=e=>{if(x0==null||!document.querySelector('.q'))return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))go(S.i+(dx<0?1:-1))};
+home();
+sync();
+document.addEventListener&&document.addEventListener('visibilitychange',()=>{if(document.hidden){local();push()}});
+</script></body></html>
